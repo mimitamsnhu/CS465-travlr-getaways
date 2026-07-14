@@ -9,6 +9,9 @@ const PORT = 3000;
 // Import our new travel router
 const travelRouter = require('./app_server/routes/travel');
 
+// Import the API router                          // <-- ADDED (Week 5)
+const apiRouter = require('./app_api/routes/index');   // <-- ADDED (Week 5)
+
 // Set up the View Engine (Handlebars)
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
@@ -21,6 +24,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Register our route
 app.use('/travel', travelRouter);
+
+// Register the API routes                        // <-- ADDED (Week 5)
+app.use('/api', apiRouter);                            // <-- ADDED (Week 5)
 
 // Default route
 app.get('/', (req, res) => {
