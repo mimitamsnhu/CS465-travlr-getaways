@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <h2 class="mb-4">{{ isEditMode ? 'Edit Trip' : 'Add New Trip' }}</h2>
+  
+  <form (ngSubmit)="onSubmit()" #tripForm="ngForm">
+    
+    <div class="mb-3">
+      <label for="name" class="form-label">Trip Name</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        id="name" 
+        name="name" 
+        [(ngModel)]="trip.name" 
+        required>
+    </div>
+    
+    <div class="mb-3">
+      <label for="image" class="form-label">Image Filename</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        id="image" 
+        name="image" 
+        [(ngModel)]="trip.image" 
+        placeholder="e.g. reef1.jpg" 
+        required>
+    </div>
+    
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea 
+        class="form-control" 
+        id="description" 
+        name="description" 
+        [(ngModel)]="trip.description" 
+        rows="3" 
+        required></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-success">
+      {{ isEditMode ? 'Update Trip' : 'Add Trip' }}
+    </button>
+    
+  </form>
+</div>
