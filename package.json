@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/mimitamsnhu/CS465-travlr-getaways#readme",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.2.1",
     "hbs": "^4.2.1",
     "mongoose": "^9.7.4"

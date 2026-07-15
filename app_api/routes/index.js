@@ -6,10 +6,13 @@ const tripsController = require('../controllers/trips');
 // Define API routes
 router
     .route('/trips')
-    .get(tripsController.tripsList);
+    .get(tripsController.tripsList)
+    .post(tripsController.tripsAdd);
 
 router
     .route('/trips/:tripCode')
-    .get(tripsController.tripsFindByCode);
+    .get(tripsController.tripsFindByCode)
+    .put(tripsController.tripsUpdate)
+    .delete(tripsController.tripsDelete);
 
 module.exports = router;
