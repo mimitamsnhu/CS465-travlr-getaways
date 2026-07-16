@@ -1,8 +1,16 @@
+// Load environment variables at the very beginning
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 const cors = require('cors');
+const passport = require('passport');
+
+// Connect to database models
 require('./app_server/models/db');
+// Load passport configuration (must happen after database models are loaded)
+require('./app_api/config/passport');
 
 console.log(">>> [1] app.js FILE HAS STARTED LOADING");
 
@@ -15,7 +23,10 @@ const apiRouter = require('./app_api/routes/index');
 console.log(">>> [2] Routers have been imported");
 
 // Parse JSON request bodies
-app.use(express.json());                    // <-- ADD THIS LINE
+app.use(express.json()); 
+
+// Initialize passport middleware
+app.use(passport.initialize());
 
 // Set up the View Engine (Handlebars)
 app.set('views', path.join(__dirname, 'app_server', 'views'));
@@ -52,9 +63,47 @@ app.use('/api', apiRouter);
 
 console.log(">>> [7] Routes have been registered");
 
-// Default route
+// --- Customer-Facing Website Routes ---
+
+// Default Home Page Route (Fixed to render 'index')
 app.get('/', (req, res) => {
-    res.render('travel');
+    res.render('index');
+});
+
+// Rooms Route
+app.get('/rooms', (req, res) => {
+    res.render('rooms');
+});
+
+// Meals Route
+app.get('/meals', (req, res) => {
+    res.render('meals');
+});
+
+// News Route
+app.get('/news', (req, res) => {
+    res.render('news');
+});
+
+// About Route
+app.get('/about', (req, res) => {
+    res.render('about');
+});
+
+// Contact Route
+app.get('/contact', (req, res) => {
+    res.render('contact');
+});
+
+// === CATCH UNAUTHORIZED JWT ERRORS ===
+app.use((err, req, res, next) => {
+  if (err.name === 'UnauthorizedError') {
+    console.log(">>> [ERROR] Unauthorized request blocked by JWT middleware.");
+    return res
+      .status(401)
+      .json({ "message": err.name + ": " + err.message });
+  }
+  next(err);
 });
 
 // Start the server

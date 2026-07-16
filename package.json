@@ -4,6 +4,7 @@
   "description": "This is for CS465 the travlr getaways project",
   "main": "index.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -19,8 +20,13 @@
   "homepage": "https://github.com/mimitamsnhu/CS465-travlr-getaways#readme",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-jwt": "^8.5.1",
     "hbs": "^4.2.1",
-    "mongoose": "^9.7.4"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.4",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
   }
 }
