@@ -1,11 +1,40 @@
-<div class="container mt-4">
-  <h1 class="mb-4">Travlr Admin</h1>
-  
-  <!-- Add Trip Form -->
-  <div class="mb-5">
-    <app-trip-add></app-trip-add>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Travlr Admin</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">View Trips</a>
+        </li>
+        <!-- Show 'Add Trip' only if logged in -->
+        <li class="nav-item" *ngIf="isLoggedIn()">
+          <a class="nav-link" routerLink="/add-trip">Add Trip</a>
+        </li>
+      </ul>
+      
+      <div class="d-flex align-items-center">
+        <!-- If logged in, show username and Logout button -->
+        <ng-container *ngIf="isLoggedIn(); else loggedOut">
+          <span class="navbar-text me-3 text-white">
+            Welcome, <strong>{{ getUsername() }}</strong>
+          </span>
+          <button class="btn btn-outline-light btn-sm" (click)="logout()">Sign Out</button>
+        </ng-container>
+        
+        <!-- If logged out, show Login button -->
+        <ng-template #loggedOut>
+          <a class="btn btn-primary btn-sm" routerLink="/login">Sign In</a>
+        </ng-template>
+      </div>
+    </div>
   </div>
-  
-  <!-- Trip List -->
-  <app-trip-list></app-trip-list>
+</nav>
+
+<div class="container">
+  <!-- Dynamic components load here depending on the active URL route -->
+  <router-outlet></router-outlet>
 </div>
